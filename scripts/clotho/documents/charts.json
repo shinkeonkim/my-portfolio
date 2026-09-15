@@ -1,0 +1,110 @@
+{
+  "clothoVersion": 1,
+  "id": "charts",
+  "title": "Chart compiler",
+  "duration": 8000,
+  "canvas": {
+    "width": 960,
+    "height": 330,
+    "background": "transparent"
+  },
+  "charts": [
+    {
+      "id": "bench0",
+      "x": 30,
+      "y": 20,
+      "width": 420,
+      "height": 275,
+      "kind": "bar",
+      "data": [
+        {
+          "name": "A",
+          "value": 25
+        },
+        {
+          "name": "B",
+          "value": 70
+        },
+        {
+          "name": "C",
+          "value": 45
+        },
+        {
+          "name": "D",
+          "value": 90
+        }
+      ],
+      "encode": {
+        "x": "name",
+        "y": "value"
+      },
+      "axes": {
+        "x": {
+          "label": "bar / sample data"
+        },
+        "y": {
+          "grid": true
+        }
+      },
+      "reveal": {
+        "mode": "grow",
+        "start": 500,
+        "duration": 3500,
+        "stagger": 180
+      }
+    },
+    {
+      "id": "bench1",
+      "x": 510,
+      "y": 20,
+      "width": 420,
+      "height": 275,
+      "kind": "line",
+      "data": [
+        {
+          "step": 0,
+          "value": 25
+        },
+        {
+          "step": 1,
+          "value": 70
+        },
+        {
+          "step": 2,
+          "value": 45
+        },
+        {
+          "step": 3,
+          "value": 90
+        }
+      ],
+      "encode": {
+        "x": "step",
+        "y": "value"
+      },
+      "axes": {
+        "x": {
+          "label": "line / sample data"
+        },
+        "y": {
+          "grid": true
+        }
+      },
+      "reveal": {
+        "mode": "sweep",
+        "start": 500,
+        "duration": 3500,
+        "stagger": 180
+      }
+    }
+  ],
+  "effects": [
+    {
+      "type": "pulse",
+      "id": "bar-pulse",
+      "elementId": "bench0__series-value__point-1",
+      "time": 5000,
+      "duration": 1800
+    }
+  ]
+}

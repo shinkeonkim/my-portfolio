@@ -1,0 +1,17 @@
+{
+  "name": "clotho-portfolio-media",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "bun render.mjs"
+  },
+  "dependencies": {
+    "@kokoa/clotho": "0.5.0",
+    "@resvg/resvg-js": "2.6.2"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "mathjax-full": "3.2.2",
+    "svgpath": "2.6.0"
+  }
+}

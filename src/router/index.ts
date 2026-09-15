@@ -5,7 +5,7 @@ const routes: RouteRecordRaw[] = [
     path: '/',
     name: 'home',
     component: () => import('@/views/HomeView.vue'),
-    meta: { title: '김신건 · Backend Engineer' },
+    meta: { title: '김신건 · SW Engineer' },
   },
   {
     path: '/projects',

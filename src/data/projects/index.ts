@@ -1,4 +1,5 @@
 import type { Project } from '@/types'
+import { clotho } from './clotho'
 import { mefit } from './mefit'
 import { kkambbaki } from './kkambbaki'
 import { athena } from './athena'
@@ -10,6 +11,7 @@ import { daedongMokjido } from './daedong-mokjido'
 import { aSports } from './a-sports'
 
 export const projects: readonly Project[] = [
+  clotho,
   mefit,
   kkambbaki,
   athena,

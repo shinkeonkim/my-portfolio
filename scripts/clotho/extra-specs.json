@@ -1,0 +1,101 @@
+[
+  {
+    "id": "elements",
+    "title": "Elements",
+    "sub": "도형·텍스트·이미지·코드를 한 문서에 배치합니다.",
+    "note": "하나의 문서 형식, 다양한 시각 요소",
+    "why": "요소마다 같은 등장 구간과 트랙 규칙을 사용합니다.",
+    "time": 2400,
+    "version": "기존 기능"
+  },
+  {
+    "id": "transitions",
+    "title": "Entry & exit",
+    "sub": "등장과 퇴장도 설명의 흐름에 맞춰 설계합니다.",
+    "note": "페이드 · 슬라이드 · 확대 · 전환",
+    "why": "등장 구간과 전환 종류를 데이터로 정의합니다.",
+    "time": 2400,
+    "version": "기존 기능"
+  },
+  {
+    "id": "easing",
+    "title": "Easing",
+    "sub": "같은 이동 거리도 속도 곡선에 따라 다르게 느껴집니다.",
+    "note": "선형 · 가속 · 감속 · 가감속 비교",
+    "why": "시간을 보간하는 규칙을 비교해 강조할 순간을 선택합니다.",
+    "time": 2400,
+    "version": "기존 기능"
+  },
+  {
+    "id": "interpolation",
+    "title": "Interpolation",
+    "sub": "위치뿐 아니라 색과 경로도 키프레임으로 연결합니다.",
+    "note": "속성의 타입에 맞춘 보간",
+    "why": "수치·색상·이산 값의 변화를 같은 타임라인으로 표현합니다.",
+    "time": 2400,
+    "version": "기존 기능"
+  },
+  {
+    "id": "effects",
+    "title": "Highlight / pulse / flow",
+    "sub": "중요한 대상과 정보가 흐르는 방향을 드러냅니다.",
+    "note": "하이라이트 · 펄스 · 흐름 효과",
+    "why": "요소의 기본 정의와 일시적인 강조 효과를 분리합니다.",
+    "time": 2400,
+    "version": "기존 기능"
+  },
+  {
+    "id": "connectors",
+    "title": "Connectors & anchors",
+    "sub": "요소가 움직여도 연결선은 경계를 따라갑니다.",
+    "note": "앵커 · 화살촉 · 자동 연결",
+    "why": "중심이 아닌 외곽 경계에 연결해 관계를 읽기 쉽게 유지합니다.",
+    "time": 2400,
+    "version": "기존 기능"
+  },
+  {
+    "id": "iteration",
+    "title": "Repeat & stagger",
+    "sub": "반복되는 패턴을 시간차가 있는 애니메이션으로.",
+    "note": "반복 등장 · 순차 시작 · 패턴 저작",
+    "why": "반복 동작도 최종적으로 같은 JSON 타임라인으로 표현합니다.",
+    "time": 2400,
+    "version": "기존 기능"
+  },
+  {
+    "id": "chapters",
+    "title": "Chapters",
+    "sub": "애니메이션을 설명의 단계로 나눕니다.",
+    "note": "챕터 · 캡션 · 단계별 전개",
+    "why": "단계의 제목과 시각을 재생·공유·발표의 기준으로 재사용합니다.",
+    "time": 2400,
+    "version": "기존 기능"
+  },
+  {
+    "id": "charts",
+    "title": "Charts / bar + line",
+    "sub": "데이터를 평범한 요소로 컴파일합니다.",
+    "note": "성장하는 막대 + 그려지는 선",
+    "why": "예시 데이터입니다. 생성된 요소 ID에 기존 강조 효과를 적용합니다.",
+    "time": 2400,
+    "version": "0.5.0"
+  },
+  {
+    "id": "styles",
+    "title": "Render styles",
+    "sub": "한 문서를 clean · sketch · mono로 재사용합니다.",
+    "note": "정돈된 도형 → 손그림 선 → 인쇄용 흑백",
+    "why": "시각을 난수 시드에 넣지 않아 재생 중 스케치 선이 흔들리지 않습니다.",
+    "time": 2400,
+    "version": "0.5.0"
+  },
+  {
+    "id": "math-baked",
+    "title": "Math / TeX → paths",
+    "sub": "수식을 한 번 조판해, 렌더러 없이 재생 가능한 문서로.",
+    "note": "0.4.2 수식 요소 + 0.5.0 bakeMathElements",
+    "why": "MathJax가 만든 실제 글리프를 path로 저장하고 이동 트랙을 그대로 적용합니다.",
+    "time": 3500,
+    "version": "0.5.0"
+  }
+]

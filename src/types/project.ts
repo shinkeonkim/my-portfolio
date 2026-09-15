@@ -46,6 +46,8 @@ export interface ProjectContribution {
 export type ProjectMediaType = 'image' | 'youtube' | 'video'
 
 export interface ProjectMedia {
+  category?: string
+  poster?: string
   type: ProjectMediaType
   url: string
   caption?: string

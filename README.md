@@ -2,7 +2,7 @@
 
 # `$ koa /portfolio`
 
-**김신건 / Backend Engineer** 의 개인 포트폴리오 사이트
+**김신건 / SW Engineer** 의 개인 포트폴리오 사이트
 
 Backend 를 중심으로 인프라 · 프론트엔드 · AI 모델까지, 서비스 전체 흐름을 고민하는 엔지니어의 이력 · 프로젝트 · 활동을 한 페이지에 정리합니다.
 
@@ -20,6 +20,16 @@ Backend 를 중심으로 인프라 · 프론트엔드 · AI 모델까지, 서비
 ![Hero](docs/screenshots/hero.png)
 
 ---
+
+## Clotho
+
+JSON 문서로 시각화 애니메이션을 정의하고 재생·편집·내보내기까지 연결하는 오픈소스 프로젝트입니다.
+
+- **[Clotho](https://github.com/shinkeonkim/clotho)** — TypeScript 기반 엔진. 문서와 시각으로 화면을 계산하는 공통 scene graph를 React·Vue·DOM·SVG 어댑터에서 사용하며, 문서 검증과 GIF 내보내기를 제공합니다.
+- **[Clotho Editor](https://github.com/shinkeonkim/clotho-editor)** — React 기반 시각 편집기. 키프레임·이펙트·챕터 편집과 JSON 입출력을 지원하고, 저장소와 이미지 업로드를 호스트 앱에서 연결할 수 있습니다.
+- **[Clotho Docs](https://github.com/shinkeonkim/clotho-docs)** — Astro 기반 사용자 문서와 공개 npm 패키지를 사용하는 실행 예제입니다.
+
+[문서 보기](https://clotho-docs.shinkeonkim.com/) · [에디터 실행](https://clotho-editor.shinkeonkim.com/)
 
 ## ✨ 소개
 

@@ -10,7 +10,7 @@ export const experiences: readonly Experience[] = [
     roles: [
       {
         team: '교육솔루션팀',
-        position: 'Backend Engineer',
+        position: 'SW Engineer',
         period: { start: '2024-07', end: '2025-03' },
         stack: [
           'Ruby on Rails',

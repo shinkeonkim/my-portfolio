@@ -66,6 +66,16 @@ const galleryMedia = computed(() => {
   return list.slice(1)
 })
 
+const mediaGroups = computed(() => {
+  const groups = new Map<string, ProjectMedia[]>()
+  for (const media of galleryMedia.value) {
+    const category = media.category ?? ''
+    if (!groups.has(category)) groups.set(category, [])
+    groups.get(category)!.push(media)
+  }
+  return Array.from(groups, ([title, items]) => ({ title, items }))
+})
+
 const stats = computed(() => (project.value ? getProjectStats(project.value.slug) : undefined))
 
 const lightboxImages = computed<string[]>(() => {
@@ -110,6 +120,12 @@ function openLightboxAt(url: string) {
       <p v-if="project.award" class="text-base font-medium text-[var(--color-accent)]">
         🏆 {{ project.award }}
       </p>
+      <a
+        v-if="galleryMedia.length"
+        href="#project-media"
+        class="inline-flex items-center rounded-full border border-[var(--color-border-default)] px-4 py-2 text-sm font-medium text-[var(--color-accent)]"
+        >기능 영상 · 이미지 보기 ↓</a
+      >
     </header>
 
     <section
@@ -297,61 +313,70 @@ function openLightboxAt(url: string) {
       <PresentationSlideViewer :presentation="project.presentation" />
     </section>
 
-    <section v-if="galleryMedia.length" class="mt-14 space-y-4">
+    <section v-if="galleryMedia.length" id="project-media" class="mt-14 scroll-mt-24 space-y-4">
       <h2
         class="text-2xl font-semibold tracking-tight text-[var(--color-text-primary)] md:text-3xl"
       >
         미디어 · 다이어그램
       </h2>
-      <div class="grid gap-4 sm:grid-cols-2">
-        <figure v-for="(m, i) in galleryMedia" :key="i" class="surface-card overflow-hidden">
-          <div class="aspect-video w-full bg-[var(--color-bg-overlay)]">
-            <iframe
-              v-if="m.type === 'youtube'"
-              :src="m.url"
-              class="h-full w-full"
-              allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
-              allowfullscreen
-              :title="m.caption ?? 'video'"
-            />
-            <video
-              v-else-if="m.type === 'video'"
-              :src="m.url"
-              controls
-              class="h-full w-full object-contain"
-            />
-            <button
-              v-else
-              type="button"
-              class="group/gallery relative block h-full w-full cursor-zoom-in overflow-hidden"
-              :aria-label="`${m.caption ?? '이미지'} 확대`"
-              @click="openLightboxAt(m.url)"
-            >
-              <img
+      <div v-for="group in mediaGroups" :key="group.title" class="space-y-4 pt-6">
+        <h3 v-if="group.title" class="text-xl font-semibold text-[var(--color-text-primary)]">
+          {{ group.title }}
+        </h3>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <figure v-for="(m, i) in group.items" :key="i" class="surface-card overflow-hidden">
+            <div class="aspect-video w-full bg-[var(--color-bg-overlay)]">
+              <iframe
+                v-if="m.type === 'youtube'"
                 :src="m.url"
-                :alt="m.caption ?? ''"
-                class="h-full w-full object-contain transition-transform duration-500 group-hover/gallery:scale-[1.03]"
-                loading="lazy"
+                class="h-full w-full"
+                allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+                allowfullscreen
+                :title="m.caption ?? 'video'"
               />
-              <span
-                class="absolute inset-0 flex items-end justify-end bg-gradient-to-t from-black/40 via-transparent to-transparent p-3 opacity-0 transition group-hover/gallery:opacity-100"
+              <video
+                v-else-if="m.type === 'video'"
+                :src="m.url"
+                :poster="m.poster"
+                :aria-label="m.caption"
+                preload="none"
+                playsinline
+                controls
+                class="h-full w-full object-contain"
+              />
+              <button
+                v-else
+                type="button"
+                class="group/gallery relative block h-full w-full cursor-zoom-in overflow-hidden"
+                :aria-label="`${m.caption ?? '이미지'} 확대`"
+                @click="openLightboxAt(m.url)"
               >
+                <img
+                  :src="m.url"
+                  :alt="m.caption ?? ''"
+                  class="h-full w-full object-contain transition-transform duration-500 group-hover/gallery:scale-[1.03]"
+                  loading="lazy"
+                />
                 <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 font-mono text-[10px] text-white backdrop-blur-sm"
+                  class="absolute inset-0 flex items-end justify-end bg-gradient-to-t from-black/40 via-transparent to-transparent p-3 opacity-0 transition group-hover/gallery:opacity-100"
                 >
-                  <ZoomIn :size="12" />
-                  확대
+                  <span
+                    class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 font-mono text-[10px] text-white backdrop-blur-sm"
+                  >
+                    <ZoomIn :size="12" />
+                    확대
+                  </span>
                 </span>
-              </span>
-            </button>
-          </div>
-          <figcaption
-            v-if="m.caption"
-            class="border-t border-[var(--color-border-subtle)] p-3 text-xs text-[var(--color-text-secondary)]"
-          >
-            {{ m.caption }}
-          </figcaption>
-        </figure>
+              </button>
+            </div>
+            <figcaption
+              v-if="m.caption"
+              class="border-t border-[var(--color-border-subtle)] p-3 text-xs text-[var(--color-text-secondary)]"
+            >
+              {{ m.caption }}
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 

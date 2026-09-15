@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import gsap from 'gsap'
-import { profile } from '@/data'
+import { profile, projects } from '@/data'
 
 const screenRef = ref<HTMLDivElement | null>(null)
 const lidRef = ref<HTMLDivElement | null>(null)
@@ -15,7 +15,7 @@ const codeLines = [
   '$ koa --hello',
   '> initializing portfolio...',
   '> loading stack: python, ruby, ts',
-  '> hydrating projects [09/09]',
+  `> hydrating projects [${projects.length}/${projects.length}]`,
   '> ready ✓',
 ] as const
 
@@ -83,7 +83,7 @@ function animateTyping() {
     <div class="container-page relative z-10 grid items-center gap-12 lg:grid-cols-2">
       <div class="space-y-6">
         <p class="font-mono text-sm uppercase tracking-[0.2em] text-[var(--color-accent)]">
-          Backend Engineer · Seoul
+          SW Engineer · Seoul
         </p>
         <h1
           id="hero-name"

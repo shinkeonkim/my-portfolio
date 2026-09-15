@@ -4,7 +4,7 @@ export const profile: Profile = {
   name: '김신건',
   alias: 'KOA',
   nameRoman: 'SHINKEON KIM',
-  title: 'Backend Engineer',
+  title: 'SW Engineer',
   tagline: '파악하고 바로 움직입니다.',
   summary: [
     '문제의 맥락을 빠르고 정확하게 파악한 뒤, 설계-구현-공유의 사이클을 빠르게 돌리며 문제 해결과 팀의 성장에 기여합니다.',

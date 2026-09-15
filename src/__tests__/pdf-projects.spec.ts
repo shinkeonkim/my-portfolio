@@ -102,7 +102,7 @@ describe('PdfProjectsBlock', () => {
       },
     })
 
-    expect(wrapper.findAll('.pdf-project')).toHaveLength(9)
+    expect(wrapper.findAll('.pdf-project')).toHaveLength(projects.length)
     expect(source).toMatch(/\.pdf-project\s*\{[^}]*break-inside:\s*auto/s)
     expect(source).toMatch(/\.pdf-project-header-group\s*\{[^}]*break-inside:\s*avoid/s)
     expect(source).toMatch(/\.pdf-project-section > h4\s*\{[^}]*break-after:\s*avoid/s)

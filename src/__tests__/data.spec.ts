@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   allSkills,
@@ -16,20 +18,19 @@ import {
 } from '@/data'
 import type { ProjectContribution } from '@/types'
 
-const contributionBaseline: Record<
-  string,
-  { groupCount: number; itemCounts: readonly number[] }
-> = {
-  mefit: { groupCount: 4, itemCounts: [2, 3, 2, 2] },
-  kkambbaki: { groupCount: 4, itemCounts: [3, 0, 0, 0] },
-  athena: { groupCount: 4, itemCounts: [0, 0, 0, 0] },
-  sellon: { groupCount: 4, itemCounts: [0, 0, 0, 0] },
-  peacepiece: { groupCount: 6, itemCounts: [0, 0, 0, 0, 0, 0] },
-  ttl: { groupCount: 5, itemCounts: [0, 0, 0, 0, 0] },
-  lotteng: { groupCount: 3, itemCounts: [0, 0, 0] },
-  'daedong-mokjido': { groupCount: 4, itemCounts: [0, 0, 0, 0] },
-  'a-sports': { groupCount: 3, itemCounts: [0, 0, 0] },
-}
+const contributionBaseline: Record<string, { groupCount: number; itemCounts: readonly number[] }> =
+  {
+    clotho: { groupCount: 1, itemCounts: [3] },
+    mefit: { groupCount: 4, itemCounts: [2, 3, 2, 2] },
+    kkambbaki: { groupCount: 4, itemCounts: [3, 0, 0, 0] },
+    athena: { groupCount: 4, itemCounts: [0, 0, 0, 0] },
+    sellon: { groupCount: 4, itemCounts: [0, 0, 0, 0] },
+    peacepiece: { groupCount: 6, itemCounts: [0, 0, 0, 0, 0, 0] },
+    ttl: { groupCount: 5, itemCounts: [0, 0, 0, 0, 0] },
+    lotteng: { groupCount: 3, itemCounts: [0, 0, 0] },
+    'daedong-mokjido': { groupCount: 4, itemCounts: [0, 0, 0, 0] },
+    'a-sports': { groupCount: 3, itemCounts: [0, 0, 0] },
+  }
 
 const invalidContributionFixtures: readonly { slug: string; value: unknown }[] = [
   { slug: 'fixture-missing-title', value: { summary: 'summary' } },
@@ -183,10 +184,27 @@ describe('portfolio data', () => {
     expect(likelion!.materials!.some((m) => m.type === 'repo' && m.url)).toBe(true)
   })
 
+  it('Clotho videos and posters exist in the public asset directory', () => {
+    const media = getProjectBySlug('clotho')?.media ?? []
+    const videos = media.filter((item) => item.type === 'video')
+    expect(videos.length).toBeGreaterThan(4)
+    expect(new Set(videos.map((item) => item.url)).size).toBe(videos.length)
+    for (const item of media) {
+      expect(existsSync(resolve('public', item.url.slice(1))), item.url).toBe(true)
+      if (item.type === 'video') {
+        expect(item.poster, item.url).toBeTruthy()
+        expect(existsSync(resolve('public', item.poster!.slice(1))), item.poster).toBe(true)
+        expect(item.category, item.url).toBeTruthy()
+      }
+    }
+  })
+
   it('projects can carry multiple links', () => {
     const mefit = projects.find((p) => p.slug === 'mefit')
     const athena = projects.find((p) => p.slug === 'athena')
-    expect(mefit?.links.length, 'Mefit should expose multiple repos + demo').toBeGreaterThanOrEqual(3)
+    expect(mefit?.links.length, 'Mefit should expose multiple repos + demo').toBeGreaterThanOrEqual(
+      3,
+    )
     expect(athena?.links.length, 'Athena should expose multiple repos').toBeGreaterThanOrEqual(4)
   })
 })
