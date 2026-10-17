@@ -4,6 +4,19 @@ const EXP_IMG = '/images/experience'
 
 export const experiences: readonly Experience[] = [
   {
+    company: 'acrossB',
+    totalPeriod: '2026.09 ~ 현재',
+    roles: [
+      {
+        team: 'acrossB',
+        position: 'Full Stack Developer',
+        period: { start: '2026-09', end: null },
+        stack: ['Nest.js', 'React.js', 'TypeScript', 'AWS'],
+        details: [],
+      },
+    ],
+  },
+  {
     company: '(주) 그렙: 프로그래머스',
     totalPeriod: '2019.06 ~ 2025.03 (총 경력 3년 2개월)',
     developerPeriod: '개발 경력 2년 8개월',

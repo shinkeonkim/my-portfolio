@@ -28,7 +28,7 @@ function openLightbox(images: readonly string[], index: number, alt: string) {
     <SectionTitle
       eyebrow="Experience"
       title="Work History"
-      description="그렙(프로그래머스)에서 채용서비스 · 교육솔루션 · 알고리즘 컨텐츠 전 영역을 거쳤습니다."
+      description="현재 acrossB에서 Full Stack Developer로 일하고 있으며, 그렙(프로그래머스)에서 채용서비스 · 교육솔루션 · 알고리즘 컨텐츠 전 영역을 거쳤습니다."
     />
 
     <div class="mt-12 space-y-16">
